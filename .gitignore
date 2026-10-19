@@ -1,0 +1,11 @@
+build/
+*.cf
+*.vcd
+*.log
+*.bit
+*.wdb
+*.dcp
+*.jou
+*.lic
+.Xil/
+*.str
