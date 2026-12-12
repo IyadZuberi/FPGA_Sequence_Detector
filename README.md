@@ -1,8 +1,44 @@
-# FPGA Sequence Detector
+<h1 align="center">FPGA Sequence Detector</h1>
 
-[![Tests](https://github.com/IyadZuberi/FPGA_Sequence_Detector/actions/workflows/tests.yml/badge.svg)](https://github.com/IyadZuberi/FPGA_Sequence_Detector/actions/workflows/tests.yml)
+<p align="center">
+  <b>A button-sequence lock in VHDL for the Digilent Nexys Video board: enter 4 2 2 3 1 and the LEDs flash, miss it ten times and it locks.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/IyadZuberi/FPGA_Sequence_Detector/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/IyadZuberi/FPGA_Sequence_Detector/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="VHDL" src="https://img.shields.io/badge/HDL-VHDL-5E35B1">
+  <img alt="Artix-7" src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A200T-red">
+  <img alt="Vivado" src="https://img.shields.io/badge/toolchain-Vivado%202018.2-blue">
+  <img alt="Simulation" src="https://img.shields.io/badge/sim-GHDL-informational">
+  <img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-green">
+</p>
+
+<p align="center">
+  <img src="docs/images/board_match.jpg" width="700" alt="Nexys Video board with all LEDs lit after entering 4 2 2 3 1">
+</p>
+
+---
+
+## Table of contents
+- [What it does](#what-it-does)
+- [Photos](#photos)
+- [How it behaves](#how-it-behaves)
+- [How it works](#how-it-works)
+- [Results](#results)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [Tech stack](#tech-stack)
+- [Roadmap](#roadmap)
+- [Team](#team)
+- [Licence](#licence)
+
+---
+
+## What it does
 
 A button-sequence lock written in VHDL for the Digilent **Nexys Video** board (Artix-7 XC7A200T). The four direction buttons enter the symbols 1 to 4, the centre button initialises, and the eight LEDs show the result. Enter **4 2 2 3 1** within the first ten symbols and the LEDs flash. Enter ten symbols without it and the system locks with the pattern `10101010` until the centre button is pressed.
+
+## Photos
 
 | Match: all eight LEDs flash | Lock: `10101010` |
 |---|---|
@@ -10,7 +46,7 @@ A button-sequence lock written in VHDL for the Digilent **Nexys Video** board (A
 
 *Photos of the design running on the Nexys Video. Left: the sequence was entered and the LEDs are in the lit half of the flash. Right: ten symbols without a match, so LD7, LD5, LD3 and LD1 stay on.*
 
-Individual project for a Year 4 embedded systems module. It covers a state machine, a clock divider, button debouncing, Vivado synthesis and implementation, and a power estimate. The design was programmed onto the board and tested with the real buttons and LEDs.
+An individual embedded-systems project. It covers a state machine, a clock divider, button debouncing, Vivado synthesis and implementation, and a power estimate. The design was programmed onto the board and tested with the real buttons and LEDs.
 
 ## How it behaves
 | You do | The board does |
@@ -63,7 +99,9 @@ Vivado behavioural simulation of the design, with the button inputs at the top a
 
 The other two cases, the sequence completing exactly on the tenth symbol and unlocking and then matching, are in [docs/design.md](docs/design.md).
 
-## Run the tests
+## Getting started
+
+### Run the tests
 The testbenches check the design by simulation. They need [GHDL](https://github.com/ghdl/ghdl) (developed with GHDL 6.0):
 
 ```
@@ -75,7 +113,7 @@ sh sim/run_tests.sh
 
 The slow clock is sped up in simulation with generics (`CLK_DIVISOR`, `BLINK_TICKS`); their defaults are the values used on the board.
 
-## Build for the board
+### Build for the board
 With Vivado installed:
 
 ```
@@ -84,7 +122,7 @@ vivado -mode batch -source scripts/build.tcl
 
 This creates the project, runs synthesis and implementation, writes the bitstream and saves utilisation, timing and power reports under `build/vivado`. The pin assignments are in [constraints/Nexys_Video.xdc](constraints/Nexys_Video.xdc). To regenerate the waveform pictures, see `scripts/make_waveforms.py`.
 
-## Layout
+## Project structure
 ```
 rtl/            Clock_Divider, Debouncer, Sequence_FSM, Sequence_Detector (top level)
 sim/            self-checking testbenches and the GHDL runner
@@ -92,6 +130,28 @@ constraints/    pin assignments and clock constraint for the Nexys Video
 scripts/        Vivado build script, waveform plotting
 docs/           design notes and pictures
 ```
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Language | VHDL |
+| Board | Digilent Nexys Video (Artix-7 XC7A200T) |
+| Synthesis and implementation | Vivado 2018.2, scripted with `scripts/build.tcl` |
+| Simulation | GHDL, self-checking testbenches |
+| CI | GitHub Actions |
+
+## Roadmap
+
+- [x] State machine, clock divider and debouncer
+- [x] Self-checking testbenches and CI
+- [x] Programmed onto the board and tested with the real buttons and LEDs
+- [ ] Switching-activity file for a higher-confidence power estimate (the current one is low confidence)
+- [ ] Make the sequence configurable instead of fixed to `4 2 2 3 1`
+
+## Team
+
+Built by [@IyadZuberi](https://github.com/IyadZuberi).
 
 ## Licence
 MIT. See [LICENSE](LICENSE).
