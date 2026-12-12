@@ -164,7 +164,7 @@ begin
         initialise;
         expect_idle("initialise clears the match");
 
-        -- 5. The example from the brief: the sequence completes exactly on the tenth symbol
+        -- 5. The example from the requirements: the sequence completes exactly on the tenth symbol
         enter("2412342231");
         expect_flashing("2 4 1 2 3 4 2 2 3 1 matches on the tenth symbol");
 
